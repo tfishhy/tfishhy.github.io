@@ -1,44 +1,29 @@
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { FaFileAlt, FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { MdEmail } from 'react-icons/md'
 
 export default function SocialLinks({
   githubUser = 'tfishhy',
   linkedinUrl = 'https://www.linkedin.com/in/lucasbigas4',
   email = 'lucasbigas24@gmail.com',
-  compact = false,
 }) {
-  const link =
-    'social-link text-sm text-[color:var(--muted)] transition-colors'
-
   return (
-    <div className={`inline-flex items-center ${compact ? 'gap-3' : 'gap-4'}`}>
+    <div className="social-row">
       <a
-        className={`${link} ${compact ? '' : 'inline-flex items-center gap-2'}`}
-        data-tone="blue"
-        href={`https://github.com/${githubUser}`}
+        className="social-pill"
+        href="/Lucas_Bigas_Resume.pdf"
         target="_blank"
         rel="noreferrer"
       >
-        {!compact && <FaGithub className="h-4 w-4" />}
-        GitHub
+        <FaFileAlt aria-hidden="true" /> Resume
       </a>
-      <a
-        className={`${link} ${compact ? '' : 'inline-flex items-center gap-2'}`}
-        data-tone="violet"
-        href={linkedinUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {!compact && <FaLinkedinIn className="h-4 w-4" />}
-        LinkedIn
+      <a className="social-pill" href={`https://github.com/${githubUser}`} target="_blank" rel="noreferrer">
+        <FaGithub aria-hidden="true" /> GitHub
       </a>
-      <a
-        className={`${link} ${compact ? '' : 'inline-flex items-center gap-2'}`}
-        data-tone="rose"
-        href={`mailto:${email}`}
-      >
-        {!compact && <MdEmail className="h-4 w-4" />}
-        Email
+      <a className="social-pill" href={linkedinUrl} target="_blank" rel="noreferrer">
+        <FaLinkedinIn aria-hidden="true" /> LinkedIn
+      </a>
+      <a className="social-pill" href={`mailto:${email}`}>
+        <MdEmail aria-hidden="true" /> Email
       </a>
     </div>
   )

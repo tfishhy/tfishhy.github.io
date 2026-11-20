@@ -1,40 +1,35 @@
-export default function Skills() {
-  const skills = [
-    { short: 'JS', label: 'JavaScript' },
-    { short: 'TS', label: 'TypeScript' },
-    { short: 'RE', label: 'React' },
-    { short: 'NX', label: 'Next.js' },
-    { short: 'ND', label: 'Node.js' },
-    { short: 'TW', label: 'Tailwind CSS' },
-    { short: 'PG', label: 'PostgreSQL' },
-    { short: 'MG', label: 'MongoDB' },
-    { short: 'SQL', label: 'SQL' },
-    { short: 'PY', label: 'Python' },
-    { short: 'C', label: 'C' },
-    { short: 'DK', label: 'Docker' },
-    { short: 'GH', label: 'Git' },
-    { short: 'SEC', label: 'Cybersecurity' },
-    { short: 'NET', label: 'Networking' },
-    { short: 'WS', label: 'Wireshark' },
-    { short: 'MS', label: 'Metasploit' },
-  ]
+const groups = [
+  { label: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'C', 'SQL'] },
+  {
+    label: 'Web and data',
+    items: ['React', 'Next.js', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'MongoDB', 'Docker', 'Git'],
+  },
+  { label: 'Security', items: ['Networking', 'Wireshark', 'Metasploit'] },
+]
 
+export default function Skills() {
   return (
-    <section id="skills">
-      <h2 className="section-heading">skills</h2>
-      <div className="mt-4 flex flex-wrap gap-2 text-xs text-[color:var(--muted)]">
-        {skills.map((s) => (
-          <span
-            key={s.label}
-            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[color:var(--card)] px-3 py-1"
-          >
-            <span className="flex h-5 w-7 items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--chip)] text-[10px] font-semibold text-[color:var(--fg)]">
-              {s.short}
-            </span>
-            <span className="font-mono">{s.label}</span>
-          </span>
+    <section id="skills" className="section">
+      <h2 className="section-heading">Skills</h2>
+      <dl className="skill-groups">
+        {groups.map((g) => (
+          <div key={g.label}>
+            <dt>{g.label}</dt>
+            <dd>
+              <ul className="chip-row">
+                {g.items.map((s) => (
+                  <li key={s} className="chip">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
+      <p className="mt-6 text-sm text-[color:var(--muted)]">
+        Spoken languages: English (native) · Polish (A1)
+      </p>
     </section>
   )
 }

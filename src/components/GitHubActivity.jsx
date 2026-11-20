@@ -197,7 +197,7 @@ export default function GitHubActivity({ username = 'tfishhy', days = 365 }) {
             'Loading contributions…'
           ) : (
             <>
-              <span className="font-semibold text-[color:var(--accent-teal)]">
+              <span className="font-semibold text-[color:var(--fg)]">
                 {total.toLocaleString()}
               </span>{' '}
               contributions in the last year
@@ -205,7 +205,7 @@ export default function GitHubActivity({ username = 'tfishhy', days = 365 }) {
           )}
         </div>
         <a
-          className="text-[color:var(--accent-violet)] transition-opacity hover:opacity-75"
+          className="text-[color:var(--accent)] transition-opacity hover:opacity-75"
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noreferrer"
