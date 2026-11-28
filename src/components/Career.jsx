@@ -1,86 +1,148 @@
-function Entry({ title, meta, points }) {
+// Timeline layout: date and place on the left, logo + details on the right.
+// To use a real logo, put the image in /public and set `logo: '/file.png'`.
+// Without one, a monogram tile with `initials` is shown instead.
+
+// logoScale zooms a logo that has a lot of empty space around it (e.g. a wide wordmark).
+function Logo({ logo, logoScale = 1, initials, name }) {
+  if (logo) {
+    return (
+      <span className="tl-logo">
+        <img
+          src={logo}
+          alt={`${name} logo`}
+          width="56"
+          height="56"
+          style={logoScale !== 1 ? { transform: `scale(${logoScale})` } : undefined}
+        />
+      </span>
+    )
+  }
   return (
-    <article className="entry">
-      <div className="entry-head">
-        <h4 className="entry-title">{title}</h4>
-        <p className="entry-meta">{meta}</p>
-      </div>
-      <ul className="entry-points">
-        {points.map((p) => {
-          const m = p.match(/^(Skills|Result):\s*(.*)$/)
-          return (
-            <li key={p}>
-              {m ? (
-                <>
-                  <strong className="point-label">{m[1]}:</strong> {m[2]}
-                </>
-              ) : (
-                p
-              )}
-            </li>
-          )
-        })}
-      </ul>
-    </article>
+    <span className="tl-logo tl-logo--mono" aria-hidden="true">
+      {initials}
+    </span>
   )
 }
+
+function TimelineItem({ item }) {
+  return (
+    <li className="tl-item">
+      <div className="tl-when">
+        {item.date ? <p className="tl-date">{item.date}</p> : null}
+        {item.place ? <p className="tl-place">{item.place}</p> : null}
+      </div>
+      <div className="tl-body">
+        <div className="tl-head">
+          <Logo
+            logo={item.logo}
+            logoScale={item.logoScale}
+            initials={item.initials}
+            name={item.org}
+          />
+          <div>
+            <h4 className="tl-org">{item.org}</h4>
+            <p className="tl-role">{item.role}</p>
+          </div>
+        </div>
+        {item.points?.length ? (
+          <ul className="tl-points">
+            {item.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        ) : null}
+        {item.extra}
+      </div>
+    </li>
+  )
+}
+
+function Timeline({ title, id, items }) {
+  return (
+    <div className="tl-group">
+      <h3 id={id} className="tl-title">
+        {title}
+      </h3>
+      <ol className="timeline">
+        {items.map((item) => (
+          <TimelineItem key={item.org + item.role} item={item} />
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+const education = [
+  {
+    date: 'Expected May 2028',
+    place: 'Toronto, ON',
+    org: 'York University',
+    initials: 'YU',
+    logo: 'https://www.google.com/s2/favicons?domain=yorku.ca&sz=128',
+    role: 'Bachelor of Arts in Cybersecurity',
+    points: [
+      'Relevant coursework: Applied Cryptography, Computer Security, Computer Networks, Operating Systems, Database Systems, Data Structures and Algorithms, Computer Organization, Object-Oriented Programming.',
+    ],
+  },
+  {
+    date: 'Jun 2023',
+    place: 'Brampton, ON',
+    org: 'St. Thomas Aquinas Catholic Secondary School',
+    initials: 'STA',
+    logo: '/sta.png',
+    role: 'Ontario Secondary School Diploma',
+  },
+]
+
+const experience = [
+  {
+    date: 'Sep 2026 – Present',
+    place: 'Toronto, ON',
+    org: 'Government of Ontario',
+    initials: 'ON',
+    logo: 'https://www.google.com/s2/favicons?domain=ontario.ca&sz=128',
+    role: 'Software Developer Intern (co-op)',
+    points: [
+      'Developed 25+ production features for Ontario’s first AI-powered ID renewal service, letting residents renew their photo and signature online.',
+      'Built React/TypeScript screens and Node.js/.NET REST APIs, turning Figma designs into reusable pages with the Ontario Design System.',
+      'Implemented layered anti-spoofing that caught 100% of printed photo, screen replay and mask attacks across 50+ QA tests.',
+    ],
+    extra: (
+      <p className="tl-note">
+        Details and results are in my{' '}
+        <a className="text-link" href="#coop">
+          work portfolio
+        </a>
+        .
+      </p>
+    ),
+  },
+  {
+    date: 'Jun 2022 – Sep 2024',
+    place: 'Toronto, ON',
+    org: 'YM Inc. (West49)',
+    initials: 'W49',
+    logo: '/west49.png',
+    logoScale: 1.9,
+    role: 'Store Supervisor',
+    points: [
+      'Grew store sales 15% quarter over quarter by coaching a team of 8+ associates on upselling and loyalty sign-ups, and adjusting promotions from weekly sales reports.',
+      'Reduced inventory shrink by 30% with weekly cycle counts, shipment audits and loss-prevention procedures.',
+    ],
+  },
+]
 
 export default function Career() {
   return (
     <section id="career" className="section">
       <h2 className="section-heading">Career</h2>
 
-      <h3 id="education" className="subheading">Education</h3>
-      <div className="entry-list">
-        <Entry
-          title="Bachelor of Arts in Cybersecurity"
-          meta="York University · Sep 2023 to Feb 2028 (expected)"
-          points={[
-            'Coursework: Applied Cryptography, Computer Security, Computer Networks',
-            'Also: Operating Systems, Database Systems, Data Structures and Algorithms',
-          ]}
-        />
-        <Entry
-          title="Ontario Secondary School Diploma"
-          meta="Ontario, Canada"
-          points={['Completed before starting at York University in September 2023']}
-        />
-      </div>
+      <Timeline title="Education" id="education" items={education} />
+      <Timeline title="Experience" id="experience" items={experience} />
 
-      <h3 id="experience" className="subheading">Experience</h3>
-      <div className="entry-list">
-        <Entry
-          title="Full Stack Technical Developer (co-op)"
-          meta="Ontario Public Service · Sep 2026 to present"
-          points={[
-            'Built full-stack web features in React and JavaScript',
-            'Trained AI models as part of the team’s AI work',
-            'Skills: React, JavaScript, full-stack development, AI model training',
-            'Result: delivered features and trained models for the team’s AI work',
-          ]}
-        />
-        <Entry
-          title="Store Supervisor"
-          meta="West49 / Thrifty's · Jun 2022 to Sep 2024 · Brampton, ON"
-          points={[
-            'Cut new-hire onboarding time by 15% with POS training documentation',
-            'Cut recurring POS outages by about 30% with repeatable troubleshooting',
-            'Skills: leadership, training, problem solving',
-          ]}
-        />
-        <Entry
-          title="Customer Service Representative"
-          meta="Rozi Renovations · Jan 2022 to present · Toronto, ON"
-          points={[
-            'Kept a 95% customer satisfaction rate managing records and invoices',
-            'Cut client back-and-forth by about 25% with plain-language summaries',
-            'Skills: communication, organization',
-          ]}
-        />
-      </div>
       <p className="career-note">
-        <strong>Training and activities:</strong> Toronto Tech Week x Cursor Hackathon (2026) ·
-        Google Developer Student Club member since February 2025
+        <strong>Activities:</strong> Toronto Tech Week × Cursor Hackathon (2026) · Google
+        Developer Student Club (since 2025)
       </p>
     </section>
   )

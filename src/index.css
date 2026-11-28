@@ -74,7 +74,7 @@ html.dark {
 
 .section-lede {
   margin: 0.75rem 0 0;
-  max-width: 46ch;
+  max-width: 72ch;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -489,28 +489,44 @@ html {
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--muted);
-  flex: 1;
 }
 
 .project-card-comp {
-  margin-top: 0.75rem;
-  font-size: 0.75rem;
-  color: var(--muted);
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
 }
 
+.project-card-comp .tag-list {
+  margin: 0;
+}
+
+.project-card-why {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Footer pinned to the bottom so cards in a row line up. */
 .project-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
   color: var(--muted);
-  border-top: 1px solid var(--border);
-  padding-top: 0.75rem;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
+}
+
+.project-card-comp + .project-card-footer {
+  margin-top: auto;
 }
 
 .project-card-arrow {
-  font-size: 0.875rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
@@ -773,13 +789,7 @@ html {
   color: var(--muted);
 }
 
-.project-card-desc {
-  max-width: 60ch;
-}
 
-.project-card-comp {
-  margin-top: 0.75rem;
-}
 
 .entry-points li,
 .entry-meta,
@@ -851,3 +861,375 @@ html {
   font-weight: 600;
   color: var(--fg);
 }
+
+/* Section 2: hero highlight, goals, work portfolio, tag captions */
+/* Goals */
+.goals-asof {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.goals-group {
+  margin-top: 2.75rem;
+}
+
+.goals-group-title {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--fg);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.goals-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.125rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.goal-name {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+
+.goal-update {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.goal-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  order: -1;
+}
+
+.goal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.goal-status::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.goal-status--on-track::before {
+  background: var(--accent);
+}
+
+.goal-status--done::before {
+  background: oklch(0.62 0.15 150);
+}
+
+.goal-status--behind::before {
+  background: oklch(0.72 0.15 70);
+}
+
+.goal-status--not-started::before {
+  background: transparent;
+  border: 1px solid var(--muted);
+}
+
+.goal-due {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.goals-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.goals-foot .tag-list {
+  margin: 0;
+}
+
+.goals-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.goals-btn:hover {
+  background: var(--card-hover);
+  border-color: color-mix(in srgb, var(--fg) 25%, var(--border));
+}
+
+
+/* One shared grid so every caption starts at the same x, whatever the tag width. */
+.tag-notes {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  margin: 1rem 0 0;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+.tag-notes > div {
+  display: contents;
+}
+
+.tag-notes dt {
+  white-space: nowrap;
+}
+
+/* Every pill in the column takes the widest pill's width, so the left edge reads as one clean column. */
+.tag-notes dt .tag {
+  display: block;
+  text-align: center;
+}
+
+.tag-notes dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 560px) {
+  .tag-notes {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .tag-notes dd + dt {
+    margin-top: 0.5rem;
+  }
+  .tag-notes dt .tag {
+    display: inline-block;
+  }
+}
+
+.project-card-role {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--fg) 75%, var(--muted));
+}
+
+.project-card--static {
+  cursor: default;
+}
+
+.project-card--static:hover {
+  transform: none;
+  background: var(--card);
+  box-shadow: none;
+}
+
+/* Career timeline */
+.tl-group {
+  margin-top: 3.5rem;
+}
+
+.tl-title {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.timeline {
+  position: relative;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Vertical rail */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.5rem;
+  left: 4px;
+  width: 1px;
+  background: var(--border);
+}
+
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.5rem;
+  padding-left: 1.75rem;
+}
+
+.tl-item + .tl-item {
+  margin-top: 2.5rem;
+}
+
+/* Square marker on the rail */
+.tl-item::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--fg);
+}
+
+.tl-item:first-child::before {
+  background: var(--accent);
+}
+
+.tl-date {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-place {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.tl-body {
+  min-width: 0;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tl-logo {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: oklch(1 0 0);
+  overflow: hidden;
+}
+
+.tl-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.375rem;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.tl-logo--mono {
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.tl-org {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.tl-role {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--fg) 75%, var(--muted));
+}
+
+.tl-points {
+  margin: 1rem 0 0;
+  padding-left: 1.125rem;
+  list-style: square;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--fg) 80%, var(--muted));
+}
+
+.tl-points li + li {
+  margin-top: 0.25rem;
+}
+
+.tl-points li::marker {
+  color: var(--muted);
+}
+
+.tl-points li,
+.tl-note {
+  text-wrap: pretty;
+}
+
+.tl-note {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .tl-item {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .tl-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .tl-org {
+    font-size: 1.0625rem;
+  }
+}
+
+
+/* Vision */
+.vision {
+  max-width: 68ch;
+}
+

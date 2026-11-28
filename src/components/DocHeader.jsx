@@ -17,7 +17,7 @@ export default function DocHeader() {
           <a className="text-link" href="https://www.yorku.ca/" target="_blank" rel="noreferrer">
             York University
           </a>{' '}
-          · Co-op with the Ontario Public Service · Toronto, ON
+          · Co-op with the Government of Ontario · Toronto, ON
         </p>
         <p className="hero-intro">
           I build full-stack apps in React and Node, design SQL databases, and study how systems

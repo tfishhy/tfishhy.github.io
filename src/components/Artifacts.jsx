@@ -29,8 +29,7 @@ export default function Artifacts() {
     <section id="artifacts" className="section">
       <h2 className="section-heading">Artifacts</h2>
       <p className="section-lede">
-        Each artifact is tagged with the York Lassonde School of Engineering undergraduate
-        competencies it shows.
+        Each artifact is tagged with the Lassonde competencies it shows.
       </p>
       <div className="entry-list mt-8">
         <article className="entry">

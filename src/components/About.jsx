@@ -5,7 +5,7 @@ export default function About() {
       <div className="prose-left">
         <p>
           I am Lucas Bigas, a cybersecurity student at York University and a full stack developer
-          on co-op with the Ontario Public Service. I grew up online playing video games, which
+          on co-op with the Government of Ontario. I grew up online playing video games, which
           made me curious about how the internet works and how it gets attacked, and that
           curiosity led me to cybersecurity.
         </p>
@@ -19,7 +19,7 @@ export default function About() {
       <dl className="facts">
         <div>
           <dt>Program</dt>
-          <dd>Bachelor of Arts in Cybersecurity, York University. Expected graduation February 2028.</dd>
+          <dd>Bachelor of Arts in Cybersecurity, York University. Expected graduation May 2028.</dd>
         </div>
         <div>
           <dt>Career goals</dt>

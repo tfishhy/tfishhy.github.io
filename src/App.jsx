@@ -2,6 +2,8 @@ import DocHeader from './components/DocHeader.jsx'
 import Nav from './components/Nav.jsx'
 import About from './components/About.jsx'
 import Career from './components/Career.jsx'
+import Goals from './components/Goals.jsx'
+import WorkPortfolio from './components/WorkPortfolio.jsx'
 import Artifacts from './components/Artifacts.jsx'
 import Projects from './components/Projects.jsx'
 import Skills from './components/Skills.jsx'
@@ -21,8 +23,10 @@ export default function App() {
         <DocHeader />
         <About />
         <Career />
-        <Artifacts />
+        <Goals />
+        <WorkPortfolio />
         <Projects />
+        <Artifacts />
         <Skills />
         <section id="github" className="section">
           <h2 className="section-heading">GitHub activity</h2>

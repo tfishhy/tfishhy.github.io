@@ -4,8 +4,10 @@ import ThemeToggle from './ThemeToggle.jsx'
 const links = [
   { id: 'about', label: 'About' },
   { id: 'career', label: 'Career' },
-  { id: 'artifacts', label: 'Artifacts' },
+  { id: 'goals', label: 'Goals' },
+  { id: 'coop', label: 'Co-op' },
   { id: 'work', label: 'Projects' },
+  { id: 'artifacts', label: 'Artifacts' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -14,21 +16,28 @@ export default function Nav() {
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    const sections = links.map((l) => document.getElementById(l.id)).filter(Boolean)
-    if (!('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting)
-        if (visible.length) setActive(visible[0].target.id)
-      },
-      { rootMargin: '-30% 0px -60% 0px' },
-    )
-    sections.forEach((s) => io.observe(s))
-    const onTop = () => window.scrollY < 200 && setActive('')
-    window.addEventListener('scroll', onTop, { passive: true })
+    // Active = the last section whose top has passed 35% of the viewport.
+    // Runs straight from scroll events (8 cheap rect reads), no rAF, so it also works in throttled tabs.
+    const update = () => {
+      const line = window.innerHeight * 0.35
+      let current = ''
+      for (const l of links) {
+        const el = document.getElementById(l.id)
+        if (el && el.getBoundingClientRect().top <= line) current = l.id
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      if (atBottom) current = links[links.length - 1].id
+      setActive(current)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('hashchange', update)
     return () => {
-      io.disconnect()
-      window.removeEventListener('scroll', onTop)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
     }
   }, [])
 

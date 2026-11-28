@@ -1,10 +1,24 @@
 const groups = [
-  { label: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'C', 'SQL'] },
   {
-    label: 'Web and data',
-    items: ['React', 'Next.js', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'MongoDB', 'Docker', 'Git'],
+    label: 'Languages',
+    items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'C', 'C++', 'SQL'],
   },
-  { label: 'Security', items: ['Networking', 'Wireshark', 'Metasploit'] },
+  {
+    label: 'Frontend',
+    items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Accessibility (WCAG)'],
+  },
+  {
+    label: 'Backend',
+    items: ['Node.js', 'Express', '.NET', 'FastAPI', 'Flask', 'REST APIs', 'Auth'],
+  },
+  {
+    label: 'Cloud and databases',
+    items: ['Azure', 'GCP', 'Docker', 'PostgreSQL', 'Redis', 'SQL Server', 'MongoDB'],
+  },
+  {
+    label: 'AI/ML and DevOps',
+    items: ['TensorFlow', 'PyTorch', 'scikit-learn', 'Git', 'CI/CD', 'Unit Testing', 'Linux'],
+  },
 ]
 
 export default function Skills() {

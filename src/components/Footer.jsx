@@ -12,7 +12,7 @@ export default function Footer() {
         <a className="text-link" href="#top">
           Back to top
         </a>{' '}
-        · Last updated November 20, 2026
+        · Last updated November 28, 2026
       </p>
     </footer>
   )

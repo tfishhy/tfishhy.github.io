@@ -11,3 +11,21 @@ export default function Tags({ items, className = '' }) {
     </ul>
   )
 }
+
+// Competency tags with a caption explaining why each one applies.
+// items: [{ tag: 'Design', why: 'I designed ...' }]
+export function TagNotes({ items, className = '' }) {
+  if (!items?.length) return null
+  return (
+    <dl className={`tag-notes ${className}`} aria-label="Competencies and why they apply">
+      {items.map(({ tag, why }) => (
+        <div key={tag}>
+          <dt>
+            <span className="tag">{tag}</span>
+          </dt>
+          <dd>{why}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
