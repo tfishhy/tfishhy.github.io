@@ -1,5 +1,5 @@
 import Reflection from './Reflection.jsx'
-import Tags from './Tags.jsx'
+import { TagNotes } from './Tags.jsx'
 
 const WHY_ME_VIDEO_FILE = '/why-me.mp4' // file in /public
 const WHY_ME_CAPTION = 'Who I am, what drives me, and why an employer should work with me.'
@@ -25,7 +25,12 @@ export default function Artifacts() {
             aria-label="Why Me video"
           />
           <p className="entry-body">{WHY_ME_CAPTION}</p>
-          <Tags items={['Communication Skills', 'Professionalism']} />
+          <TagNotes
+            items={[
+              { tag: 'Communication Skills', why: 'I explain who I am clearly on camera.' },
+              { tag: 'Professionalism', why: 'I present myself the way I would to an employer.' },
+            ]}
+          />
           <Reflection
             did="I made a short video introducing myself and explaining why an employer should work with me."
             relate="It ties into what we covered on personal branding: an employer remembers a clear story about you more than a list of skills."
@@ -48,7 +53,11 @@ export default function Artifacts() {
             By Ecco2k, my favourite artist. I admire his experimental approach and attention to
             detail, which mirror my own appreciation for creativity and my perfectionism.
           </p>
-          <Tags items={['Life-Long Learning']} />
+          <TagNotes
+            items={[
+              { tag: 'Life-Long Learning', why: 'It inspires me to keep experimenting and improving my work.' },
+            ]}
+          />
           <Reflection
             did="I chose this video as my life story artifact because music and creative work are a big part of who I am."
             relate="It fits my values exercise, where creative and mentally challenging work ranked among my top work values."
@@ -70,7 +79,12 @@ export default function Artifacts() {
             Bouldering stands for perseverance, independence and growth. Repeating the same
             problem until I find the route is how I approach new things at school and work.
           </p>
-          <Tags items={['Life-Long Learning', 'Problem Analysis']} />
+          <TagNotes
+            items={[
+              { tag: 'Life-Long Learning', why: 'I get better by trying again after each fall.' },
+              { tag: 'Problem Analysis', why: 'I study each route and change my approach until it works.' },
+            ]}
+          />
           <Reflection
             did="I chose a bouldering photo as my values artifact because it shows how I handle hard problems."
             relate="It matches the growth mindset idea from class: you improve by trying again, not by getting it right the first time."

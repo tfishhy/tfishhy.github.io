@@ -1,6 +1,6 @@
 import { FiFileText } from 'react-icons/fi'
 import Reflection from './Reflection.jsx'
-import Tags from './Tags.jsx'
+import { TagNotes } from './Tags.jsx'
 
 const AS_OF = 'Dec 3, 2026'
 
@@ -89,13 +89,57 @@ export default function Goals() {
     <section id="goals" className="section">
       <h2 className="section-heading">Goals</h2>
       <p className="section-lede">
-        My SMART goals for this co-op term, with an honest update on each.
+        <strong className="point-label">Goal: Discover Myself.</strong> Four portfolios that show
+        who I am, what I am working on and what I have done.
       </p>
       <p className="goals-asof">Updated {AS_OF}</p>
 
+      <h3 className="subheading">Dreams and Goals</h3>
+      <p className="section-lede">Why I chose this field and where I want to go. I wanted to learn what kind of engineer I want to be.</p>
+      <div className="prose-left">
+        <p>
+          Growing up playing video games online made me curious about how the internet works and
+          how it gets attacked. That led me to cybersecurity, and to my goal of becoming a software
+          engineer or penetration tester.
+        </p>
+      </div>
+
+      <h4 className="goals-group-title">My vision as an engineer</h4>
+      <div className="prose-left vision">
+        <p>
+          I want to build apps that anyone can use on their own and trust with their information:
+          clear instructions, errors that explain how to fix them, and security that gives people
+          peace of mind. My co-op building a government service showed me how much that matters.
+        </p>
+      </div>
+      <div className="goals-foot">
+        <a
+          className="goals-btn"
+          href="/vision-as-an-engineer.pdf"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <FiFileText aria-hidden="true" /> Full vision statement (PDF)
+        </a>
+      </div>
+      <TagNotes
+        items={[
+          { tag: 'Ethics and Equity', why: 'I want apps that anyone can use and trust.' },
+          { tag: 'Communication Skills', why: 'My vision depends on clear instructions and errors.' },
+        ]}
+      />
+      <Reflection
+        did="I wrote about the kind of apps I want to build."
+        relate="It connects to self-awareness from EQ and to engineering ethics."
+        learned="Giving a demo showed me I assume users know more than they do, so I need to listen to their questions."
+        goal="It is why I added a security goal: people should be able to trust what I build."
+      />
+
+      <h3 className="subheading">Interests and Skills</h3>
+      <p className="section-lede">My SMART goals with an honest update on each. I wanted to learn which work habits I need to improve.</p>
       {competencies.map((c) => (
         <div key={c.name} className="goals-group">
-          <h3 className="goals-group-title">{c.name}</h3>
+          <h4 className="goals-group-title">{c.name}</h4>
           <ul className="goals-rows">
             {c.goals.map((g) => (
               <li key={g.goal} className="goal-row">
@@ -116,19 +160,36 @@ export default function Goals() {
       ))}
 
       <div className="goals-foot">
-        <Tags items={['Problem Analysis', 'Communication Skills', 'Life-Long Learning']} />
         <a className="goals-btn" href="/smart-goals.pdf" target="_blank" rel="noreferrer">
           <FiFileText aria-hidden="true" /> Full SMART goals (PDF)
         </a>
       </div>
 
+      <TagNotes
+        items={[
+          { tag: 'Problem Analysis', why: 'I try to work out a problem before asking for help.' },
+          { tag: 'Communication Skills', why: 'I check my messages and ask follow-up questions.' },
+          { tag: 'Life-Long Learning', why: 'I take on something new every week.' },
+        ]}
+      />
       <Reflection
         did="I set goals for my co-op term and tracked my progress."
+        relate="It uses growth mindset: I improve by tracking what I do and adjusting."
         learned="Counting my progress shows me what I keep up with and what I skip, like my problem logs."
         goal="These habits help me grow into a full-stack or security role."
       />
 
-      <h3 className="subheading">EQ competency: Influence</h3>
+      <h3 className="subheading">Values and Personality</h3>
+      <p className="section-lede">My values and EQ. I wanted to learn how they shape the way I work with others.</p>
+      <div className="prose-left">
+        <p>
+          My values are independence, creative problem solving and continuous learning, guided by
+          honesty, responsibility and perseverance. I learn best through hands-on practice, so at
+          work I like worked examples and small, supportive teams.
+        </p>
+      </div>
+
+      <h4 className="goals-group-title">EQ competency: Influence</h4>
       <div className="prose-left">
         <p>
           My team had to decide whether choosing a camera and granting camera permission should
@@ -140,29 +201,25 @@ export default function Goals() {
         </p>
       </div>
 
-      <h3 className="subheading">My vision as an engineer</h3>
-      <div className="prose-left vision">
+      <h3 className="subheading">Building Credentials</h3>
+      <p className="section-lede">Proof of what I can do. I wanted to learn how my work supports my career goals.</p>
+      <div className="prose-left">
         <p>
-          I want to build apps that anyone can use on their own and trust with their information:
-          clear instructions, errors that explain how to fix them, and security that gives people
-          peace of mind. My co-op building a government service showed me how much that matters.
+          See my{' '}
+          <a className="text-link" href="#coop">
+            co-op work
+          </a>
+          ,{' '}
+          <a className="text-link" href="#work">
+            projects
+          </a>{' '}
+          and{' '}
+          <a className="text-link" href="#career">
+            activities
+          </a>
+          , including the Toronto Tech Week × Cursor Hackathon.
         </p>
       </div>
-      <div className="goals-foot">
-        <a
-          className="goals-btn"
-          href="/vision-as-an-engineer.pdf"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FiFileText aria-hidden="true" /> Full vision statement (PDF)
-        </a>
-      </div>
-      <Reflection
-        did="I wrote about the kind of apps I want to build."
-        learned="Giving a demo showed me I assume users know more than they do, so I need to listen to their questions."
-        goal="It is why I added a security goal: people should be able to trust what I build."
-      />
     </section>
   )
 }

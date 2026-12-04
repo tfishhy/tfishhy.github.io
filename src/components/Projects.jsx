@@ -63,11 +63,12 @@ const projects = [
     description:
       'Ontario’s first AI-powered service for renewing your ID photo and signature online.',
     stack: ['React', 'TypeScript', 'FastAPI', 'TensorFlow'],
-    competencies: ['Use of Engineering Tools', 'Impact of Engineering on Society'],
+    competencies: ['Use of Engineering Tools', 'Impact on Society and the Environment'],
     why: 'I worked across the front end, APIs and AI models on a service built for millions of Ontarians.',
     outcome: 'Invalid submissions dropped by 90%.',
     reflection: {
       did: 'Built screens, APIs and photo checks.',
+      relate: 'Engineering ethics: people trust this service with their ID.',
       learned: 'Public services must be both easy to use and hard to fool.',
       goal: 'Combines full-stack work and security, the career I want.',
     },
@@ -85,6 +86,7 @@ const projects = [
     outcome: 'Blocked 94% of attacks in 500+ tests, with 2% false positives.',
     reflection: {
       did: 'Built a filter that checks AI tool calls.',
+      relate: 'Engineering ethics: protecting people from harm they cannot see.',
       learned: 'Security is a balance: block attacks, but let real requests through.',
       goal: 'Builds the security skills I want for my career.',
     },
@@ -102,6 +104,7 @@ const projects = [
     outcome: 'Narrows 239 tickers to 8 picks a day.',
     reflection: {
       did: 'Built a pipeline that collects, scores and explains stocks.',
+      relate: 'Growth mindset: learning new tools by building with them.',
       learned: 'Filtering out noise early makes the AI step more useful.',
       goal: 'Builds my full-stack and problem-solving skills.',
     },
@@ -119,6 +122,7 @@ const projects = [
     outcome: 'A working voice assistant with step and parts tracking.',
     reflection: {
       did: 'Helped build a hands-free assembly guide.',
+      relate: 'EQ: teamwork and adapting under pressure.',
       learned: 'Short deadlines mean building the main feature first.',
       goal: 'Supports my goals to adapt and communicate with a team.',
     },
@@ -135,6 +139,7 @@ const projects = [
     outcome: 'A finished database design with SQL scripts and sample queries.',
     reflection: {
       did: 'Worked on the data models, tables, sample data and integrity controls.',
+      relate: 'EQ: teamwork, since five of us shared one design.',
       learned: 'A clear data model keeps a shared project organized.',
       goal: 'Secure apps start with well-planned data.',
       critique: 'Planning the data model first worked. Setup needs several scripts run in order, so next time I would make it one step. It taught me to think about the next person who uses my work.',

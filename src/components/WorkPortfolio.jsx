@@ -18,6 +18,7 @@ const tasks = [
       },
     ],
     reflection: {
+      relate: 'It uses influence, the EQ competency I am working on.',
       learned: 'Clear pages start with clear reasons. Explaining mine helped the team decide.',
       goal: 'It supports my communication goals.',
       critique:
@@ -34,11 +35,12 @@ const tasks = [
         why: 'Most bad submissions came from people not knowing what was wrong with their photo, so the fix was live feedback, not more rejections.',
       },
       {
-        tag: 'Impact of Engineering on Society',
+        tag: 'Impact on Society and the Environment',
         why: 'Clear guidance means residents get their photo right the first time instead of being turned away.',
       },
     ],
     reflection: {
+      relate: 'It uses empathy from our EQ module: seeing the page as a resident would.',
       learned: 'Telling people what to fix right away beats rejecting them later.',
       goal: 'It supports my vision of apps that explain errors and how to fix them.',
     },
@@ -59,6 +61,7 @@ const tasks = [
       },
     ],
     reflection: {
+      relate: 'It connects to engineering ethics: protecting the public comes first.',
       learned: 'Good data matters as much as a good model.',
       goal: 'It supports my adaptability goal and my interest in security.',
     },
