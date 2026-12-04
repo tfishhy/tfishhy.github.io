@@ -1,3 +1,4 @@
+import Reflection from './Reflection.jsx'
 import { TagNotes } from './Tags.jsx'
 
 // Only post what your supervisor has approved. No internal names, data, code or screenshots.
@@ -16,6 +17,12 @@ const tasks = [
         why: 'I argued for putting camera selection and camera permission on separate pages so each step has its own clear instructions. The team agreed.',
       },
     ],
+    reflection: {
+      learned: 'Clear pages start with clear reasons. Explaining mine helped the team decide.',
+      goal: 'It supports my communication goals.',
+      critique:
+        'Splitting the camera steps worked because each page had one job. Next time I would ask for my coworkers’ views before sharing mine. It taught me that a good engineer listens before arguing for a design.',
+    },
   },
   {
     title: 'Real-time face guidance and photo checks',
@@ -31,6 +38,10 @@ const tasks = [
         why: 'Clear guidance means residents get their photo right the first time instead of being turned away.',
       },
     ],
+    reflection: {
+      learned: 'Telling people what to fix right away beats rejecting them later.',
+      goal: 'It supports my vision of apps that explain errors and how to fix them.',
+    },
   },
   {
     title: 'Training the model and stopping spoofing',
@@ -47,6 +58,10 @@ const tasks = [
         why: 'This is a government ID service, so security against fake photos is a responsibility to the public, not an extra.',
       },
     ],
+    reflection: {
+      learned: 'Good data matters as much as a good model.',
+      goal: 'It supports my adaptability goal and my interest in security.',
+    },
   },
 ]
 
@@ -95,6 +110,7 @@ export default function WorkPortfolio() {
               </li>
             </ul>
             <TagNotes items={t.tags} />
+            <Reflection {...t.reflection} />
           </article>
         ))}
       </div>

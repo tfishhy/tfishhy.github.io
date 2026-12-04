@@ -1,5 +1,6 @@
 import { FaGithub } from 'react-icons/fa'
 import { FiArrowDownRight, FiArrowRight, FiLock } from 'react-icons/fi'
+import Reflection from './Reflection.jsx'
 import Tags from './Tags.jsx'
 
 // link: { href, label, external }. With no link the card is not clickable.
@@ -31,9 +32,13 @@ function ProjectCard({ project }) {
       </p>
       <p className="project-card-desc">{project.description}</p>
       <p className="project-card-stack">{project.stack.join(' · ')}</p>
+      <p className="project-card-why">
+        <strong className="point-label">Outcome:</strong> {project.outcome}
+      </p>
       <div className="project-card-comp">
         <Tags items={project.competencies} />
         <p className="project-card-why">{project.why}</p>
+        <Reflection {...project.reflection} className="reflection--card" />
       </div>
       <div className="project-card-footer">
         <span>{link ? link.label : project.noLinkNote}</span>
@@ -60,6 +65,12 @@ const projects = [
     stack: ['React', 'TypeScript', 'FastAPI', 'TensorFlow'],
     competencies: ['Use of Engineering Tools', 'Impact of Engineering on Society'],
     why: 'I worked across the front end, APIs and AI models on a service built for millions of Ontarians.',
+    outcome: 'Invalid submissions dropped by 90%.',
+    reflection: {
+      did: 'Built screens, APIs and photo checks.',
+      learned: 'Public services must be both easy to use and hard to fool.',
+      goal: 'Combines full-stack work and security, the career I want.',
+    },
     link: { href: '#coop', label: 'Read more in my work portfolio', external: false },
   },
   {
@@ -71,6 +82,12 @@ const projects = [
     stack: ['FastAPI', 'Hugging Face', 'Next.js'],
     competencies: ['Problem Analysis', 'Design'],
     why: 'Blocking attacks without blocking real requests.',
+    outcome: 'Blocked 94% of attacks in 500+ tests, with 2% false positives.',
+    reflection: {
+      did: 'Built a filter that checks AI tool calls.',
+      learned: 'Security is a balance: block attacks, but let real requests through.',
+      goal: 'Builds the security skills I want for my career.',
+    },
     noLinkNote: 'Code available on request',
   },
   {
@@ -82,6 +99,12 @@ const projects = [
     stack: ['React', 'Node.js', 'Claude API'],
     competencies: ['Use of Engineering Tools', 'Design'],
     why: 'Scraping, APIs, a database and AI in one system.',
+    outcome: 'Narrows 239 tickers to 8 picks a day.',
+    reflection: {
+      did: 'Built a pipeline that collects, scores and explains stocks.',
+      learned: 'Filtering out noise early makes the AI step more useful.',
+      goal: 'Builds my full-stack and problem-solving skills.',
+    },
     link: gh('Undervalued'),
   },
   {
@@ -93,6 +116,12 @@ const projects = [
     stack: ['React', 'Node.js', 'Claude API'],
     competencies: ['Design', 'Individual and Teamwork'],
     why: 'A voice-first design, built fast as a team.',
+    outcome: 'A working voice assistant with step and parts tracking.',
+    reflection: {
+      did: 'Helped build a hands-free assembly guide.',
+      learned: 'Short deadlines mean building the main feature first.',
+      goal: 'Supports my goals to adapt and communicate with a team.',
+    },
     link: gh('BuildyAI'),
   },
   {
@@ -103,6 +132,13 @@ const projects = [
     stack: ['SQL Server', 'T-SQL'],
     competencies: ['Knowledge Base for Engineering', 'Individual and Teamwork'],
     why: 'Course database design, built as a group.',
+    outcome: 'A finished database design with SQL scripts and sample queries.',
+    reflection: {
+      did: 'Worked on the data models, tables, sample data and integrity controls.',
+      learned: 'A clear data model keeps a shared project organized.',
+      goal: 'Secure apps start with well-planned data.',
+      critique: 'Planning the data model first worked. Setup needs several scripts run in order, so next time I would make it one step. It taught me to think about the next person who uses my work.',
+    },
     link: gh('CineplexDatabase'),
   },
 ]

@@ -1,28 +1,10 @@
+import Reflection from './Reflection.jsx'
 import Tags from './Tags.jsx'
 
 const WHY_ME_VIDEO_FILE = '/why-me.mp4' // file in /public
 const WHY_ME_CAPTION = 'Who I am, what drives me, and why an employer should work with me.'
 const ECCO_VIDEO_ID = 'xPTh0Ndk-UY' // Ecco2k - Security! (Official Video)
 const BOULDERING_PHOTO = '/bouldering.jpg'
-
-function Reflection({ did, relate, learned }) {
-  return (
-    <dl className="reflection">
-      <div>
-        <dt>What I did</dt>
-        <dd>{did}</dd>
-      </div>
-      <div>
-        <dt>How it connects</dt>
-        <dd>{relate}</dd>
-      </div>
-      <div>
-        <dt>What I learned</dt>
-        <dd>{learned}</dd>
-      </div>
-    </dl>
-  )
-}
 
 export default function Artifacts() {
   return (
@@ -48,6 +30,7 @@ export default function Artifacts() {
             did="I made a short video introducing myself and explaining why an employer should work with me."
             relate="It ties into what we covered on personal branding: an employer remembers a clear story about you more than a list of skills."
             learned="Talking on camera pushed me out of my comfort zone. I'm a reflective communicator, so I do my best when I plan what I want to say first."
+            goal="Planning my words first supports my clear communication goal."
           />
         </article>
         <article className="entry">
@@ -70,6 +53,7 @@ export default function Artifacts() {
             did="I chose this video as my life story artifact because music and creative work are a big part of who I am."
             relate="It fits my values exercise, where creative and mentally challenging work ranked among my top work values."
             learned="My perfectionism helps me notice small details, but it can slow me down, so I need to balance it with deadlines when I build projects."
+            goal="It supports my scheduling goal: I need to know when work is good enough to move on."
           />
         </article>
         <article className="entry">
@@ -91,6 +75,7 @@ export default function Artifacts() {
             did="I chose a bouldering photo as my values artifact because it shows how I handle hard problems."
             relate="It matches the growth mindset idea from class: you improve by trying again, not by getting it right the first time."
             learned="Retrying a climb until I find the route taught me patience, which helps when I debug code or learn a new framework."
+            goal="It supports my goal of trying to solve problems myself before asking for help."
           />
         </article>
       </div>

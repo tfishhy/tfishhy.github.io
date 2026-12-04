@@ -1233,3 +1233,13 @@ html {
   max-width: 68ch;
 }
 
+
+/* Compact reflection inside project cards */
+.reflection--card {
+  gap: 0.375rem;
+}
+
+.reflection--card dd {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}

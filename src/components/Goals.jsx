@@ -1,7 +1,8 @@
 import { FiFileText } from 'react-icons/fi'
+import Reflection from './Reflection.jsx'
 import Tags from './Tags.jsx'
 
-const AS_OF = 'Nov 28, 2026'
+const AS_OF = 'Dec 3, 2026'
 
 // SMART goals from Module 3. status: 'done' | 'on-track' | 'behind' | 'not-started'
 const competencies = [
@@ -11,16 +12,16 @@ const competencies = [
       {
         goal: 'Solve problems on my own first, and log one problem and my steps each week.',
         due: 'Jan 1, 2027',
-        status: 'on-track',
+        status: 'behind',
         progress:
-          'I now give a bug a real attempt first: reading the error, checking the docs and testing a fix before asking. When I do ask, I bring what I already tried.',
+          'About half of the weekly logs done. I now give a bug a real attempt first: reading the error, checking the docs and testing a fix before asking. When I do ask, I bring what I already tried.',
       },
       {
         goal: 'Reflect on 2 mistakes I got feedback on, and how to prevent them next time.',
         due: 'Jan 1, 2027',
         status: 'on-track',
         progress:
-          'One reflection done. A change of mine needed rework after review because I had not checked how it fit the rest of the code. I now read the surrounding code before I start.',
+          '1 of 2 reflections done. A change of mine needed rework after review because I had not checked how it fit the rest of the code. I now read the surrounding code before I start.',
       },
     ],
   },
@@ -32,14 +33,14 @@ const competencies = [
         due: 'Jan 1, 2027',
         status: 'on-track',
         progress:
-          'Fine-tuning a computer vision model was new to me when I started. Taking it on taught me to audit image data, and the model reached 98% test accuracy.',
+          'Done every week so far. Fine-tuning a computer vision model was new to me when I started. Taking it on taught me to audit image data, and the model reached 98% test accuracy.',
       },
       {
         goal: 'Adjust my schedule when priorities change, and log one example a week.',
         due: 'Dec 1, 2026',
-        status: 'on-track',
+        status: 'done',
         progress:
-          'When priorities shift between front-end work and model work, I re-plan my day and tell my team what moves back, so nothing gets dropped quietly.',
+          'Logged an example every week. When priorities shift between front-end work and model work, I re-plan my day and tell my team what moves back, so nothing gets dropped quietly.',
       },
     ],
   },
@@ -58,7 +59,19 @@ const competencies = [
         due: 'Jan 1, 2027',
         status: 'on-track',
         progress:
-          'I take notes in every task handoff and repeat the request back in my own words. That has already caught a few misunderstandings before I started building.',
+          '3 of 5 logged. I take notes in every task handoff and repeat the request back in my own words. That has already caught a few misunderstandings before I started building.',
+      },
+    ],
+  },
+  {
+    name: 'Security and Technical Growth',
+    goals: [
+      {
+        goal: 'Complete a security review of one PhotoAI feature and document what I find.',
+        due: 'Jan 1, 2027',
+        status: 'not-started',
+        progress:
+          'Added after peer feedback, to connect my goals to my vision of apps people can trust. Findings will stay internal.',
       },
     ],
   },
@@ -109,6 +122,12 @@ export default function Goals() {
         </a>
       </div>
 
+      <Reflection
+        did="I set goals for my co-op term and tracked my progress."
+        learned="Counting my progress shows me what I keep up with and what I skip, like my problem logs."
+        goal="These habits help me grow into a full-stack or security role."
+      />
+
       <h3 className="subheading">EQ competency: Influence</h3>
       <div className="prose-left">
         <p>
@@ -139,6 +158,11 @@ export default function Goals() {
           <FiFileText aria-hidden="true" /> Full vision statement (PDF)
         </a>
       </div>
+      <Reflection
+        did="I wrote about the kind of apps I want to build."
+        learned="Giving a demo showed me I assume users know more than they do, so I need to listen to their questions."
+        goal="It is why I added a security goal: people should be able to trust what I build."
+      />
     </section>
   )
 }

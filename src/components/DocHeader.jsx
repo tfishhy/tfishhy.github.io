@@ -24,6 +24,10 @@ export default function DocHeader() {
           fail so I can make them stronger. Open to co-op, internship and full-stack or security
           roles.
         </p>
+        <p className="hero-intro">
+          This site is for co-op employers and recruiters. Here you will find my experience, my
+          goals, my best projects and what I learned from each one.
+        </p>
         <SocialLinks />
       </div>
     </header>
